@@ -21,6 +21,7 @@ bırakma noktasına taşır; yol üzerindeki kontrollü kapıdan izin alarak ge�
 | `plc_istemci.py` | PLC ile UDP haberleşmesi (PAKET_TX 7 bayt, PAKET_RX 3 bayt) |
 | `plc_sim.py` | Yarışmadaki PLC simülatörünün taklidi (test için) |
 | `arayuz.py` | Web arayüzü: durum, görev, QR, PLC mesajları, uzaktan manuel kontrol |
+| `duraklar.py` | Durak koordinatlarını (`ros/forklift_sim/config/duraklar.yaml`) okur; `python3 mission/duraklar.py` tabloyu yazdırır |
 
 ### vision/
 
@@ -110,6 +111,9 @@ ros2 launch forklift_sim nav.launch.py
 
 RViz'de üstteki **2D Goal Pose** düğmesine basın, haritada gitmek istediğiniz yere tıklayın
 ve fareyi bırakmadan robotun bakacağı yöne sürükleyin. Robot yolu kendisi planlayıp gider.
+
+Durak koordinatları (START, A1-3, KAPI1-2, B1-3) tek bir dosyada:
+`ros/forklift_sim/config/duraklar.yaml`. Simülasyon, Nav2 ve `mission/` kodu buradan okur.
 
 Saha ölçülerini değiştirmek için `ros/forklift_sim/scripts/saha_uret.py` dosyasının
 başındaki sayıları düzenleyip betiği yeniden çalıştırın; hem Gazebo dünyası hem navigasyon

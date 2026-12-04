@@ -51,8 +51,17 @@ Arayüzde eksik her bilgi −4. Anahtar otomatikteyken uzaktan kontrol yapılama
   ve penceresini (`gz sim -g`, ekran kartı) ayrı süreçler olarak başlatır.
 - ROS paketleri `ros/` altında durur. Repo, sanal makinede `~/ros2_ws/src/forklift-amr`
   olarak klonlanır ve `~/ros2_ws` içinde `colcon build` ile derlenir.
-- Saha ölçüleri tek yerde: `ros/forklift_sim/scripts/saha_uret.py`. `worlds/saha.sdf`
-  bu betikle üretilir, elle düzenlenmez. Koordinat orijini sahanın sol alt köşesi.
+- Saha ölçüleri (duvarlar) tek yerde: `ros/forklift_sim/scripts/saha_uret.py`.
+  `worlds/saha.sdf` ve `maps/saha.*` bu betikle üretilir, elle düzenlenmez.
+  Koordinat orijini sahanın sol alt köşesi.
+- Durak koordinatları (START, A1-3, KAPI1-2, B1-3: x, y, yaw, QR metni, istasyon yeri)
+  tek yerde: `ros/forklift_sim/config/duraklar.yaml`. saha_uret.py (QR ve bölge
+  işaretleri), sim.launch.py (doğma yeri), nav.launch.py (AMCL başlangıcı) ve
+  `mission/duraklar.py` (Python yükleyici, ROS'suz) buradan okur. Durak = QR'ın yeri
+  (istasyonun ~1,5 m önü); son yanaşma ileride QR/çizgiyle. Değerler şartname
+  çiziminden yaklaşık. Şevval'in `rota_planlayici.py` grafiği henüz bu adları kullanmıyor
+  (N1/N2 var, A3/B2/B3 yok); Nav2 duraklar arası yolu kendisi bulduğu için ara noktalara
+  gerek yok.
 - Robot modelinde `base_link` iki tahrik tekerinin ortasında (robot bu noktanın
   etrafında döner); gövde 0,2 m arkaya, 0,6 m öne uzanır, LiDAR 0,45 m önde. Nav2'deki
   footprint ve `sim.launch.py`'deki LiDAR TF'i buna göre.
@@ -126,8 +135,8 @@ Teşhis aracı: `ros/forklift_sim/scripts/lidar_kontrol.py`.
 3. Sürüş ve odometri; konumu PLC paketine bağlamak.
 4. ~~Haritalama (slam_toolbox) ve haritayı kaydetme.~~ Simülasyonda tamamlandı.
 5. Arayüzde rota tanımlama, en kısa yol hesabı, yol takibi. Sıra: (a) Nav2 ile RViz'den
-   hedefe gitme, (b) durak koordinatlarını tek dosyada toplama, Şevval'in grafiğini
-   tamamlama, (c) görev yöneticisini durakları Nav2'ye gönderecek şekilde bağlama ve
+   hedefe gitme, (b) ~~durak koordinatlarını tek dosyada toplama~~ (duraklar.yaml),
+   Şevval'in grafiğini bu adlarla tamamlama, (c) görev yöneticisini durakları Nav2'ye gönderecek şekilde bağlama ve
    gerçek konumu PLC paketine yazma.
 6. Durum makinesindeki zamanlayıcıları gerçek olaylarla değiştirmek.
 7. Çizgi takibini sürüşe bağlamak, QR konumu (solvePnP), yük alma yanaşması.
@@ -140,6 +149,7 @@ Teşhis aracı: `ros/forklift_sim/scripts/lidar_kontrol.py`.
 python3 mission/plc_sim.py                                         # sahte PLC
 PLC_IP=127.0.0.1 GELISTIRME=1 python3 mission/robot_ana.py         # robot + arayüz :8080
 python3 vision/test_cizgi_takibi.py                                # çizgi takibi testi
+python3 mission/duraklar.py                                        # durak koordinatları tablosu
 ```
 
 Simülasyon (Ubuntu sanal makinesinde):

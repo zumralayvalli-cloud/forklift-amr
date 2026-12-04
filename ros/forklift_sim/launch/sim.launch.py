@@ -20,9 +20,15 @@ from launch.event_handlers import OnShutdown
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-# Robotun doğduğu yer; scripts/saha_uret.py içindeki BASLANGIC ile aynı olmalı.
-BASLANGIC_X, BASLANGIC_Y = "1.9", "1.5"
-BASLANGIC_YON = "1.5708"   # +y yönüne (q1'e doğru) bakar
+
+
+def baslangic_konumu():
+    """Robotun doğduğu yer: config/duraklar.yaml içindeki START durağı."""
+    import yaml
+    dosya = os.path.join(get_package_share_directory("forklift_sim"), "config", "duraklar.yaml")
+    with open(dosya, encoding="utf-8") as f:
+        d = yaml.safe_load(f)["duraklar"]["START"]
+    return float(d["x"]), float(d["y"]), float(d["yaw"])
 
 
 def _gazebo(context):
@@ -48,11 +54,12 @@ def generate_launch_description():
     robot = os.path.join(paket, "models", "forklift", "model.sdf")
     kopru_ayari = os.path.join(paket, "config", "kopru.yaml")
 
+    bx, by, byaw = baslangic_konumu()
     robot_ekle = Node(
         package="ros_gz_sim",
         executable="create",
         arguments=["-world", "saha", "-file", robot, "-name", "forklift",
-                   "-x", BASLANGIC_X, "-y", BASLANGIC_Y, "-z", "0.02", "-Y", BASLANGIC_YON],
+                   "-x", str(bx), "-y", str(by), "-z", "0.02", "-Y", str(byaw)],
         output="screen",
     )
 

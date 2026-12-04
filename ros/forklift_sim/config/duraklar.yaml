@@ -1,0 +1,93 @@
+# Robotun duracağı noktalar: projenin TEK koordinat kaynağı.
+#
+# Bu dosyayı okuyanlar:
+#   - ros/forklift_sim/scripts/saha_uret.py  -> Gazebo'daki QR ve bölge işaretleri
+#   - ros/forklift_sim/launch/sim.launch.py  -> robotun doğduğu yer (START)
+#   - ros/forklift_sim/launch/nav.launch.py  -> AMCL'in başlangıç konumu (START)
+#   - mission/duraklar.py                    -> görev yöneticisi, rota planlayıcı, Nav2 bağlantısı
+# Bir değeri değiştirince saha_uret.py'yi yeniden çalıştırın ve colcon build yapın.
+#
+# Koordinatlar: orijin sahanın sol alt köşesi, x sağa, y yukarı, metre.
+# yaw: robotun durduğunda baktığı yön, radyan (0 = +x/sağa, 1.5708 = +y/yukarı).
+# Değerler şartname (Ek Teknik Şartname Şekil 1) çiziminden okunmuş YAKLAŞIK değerlerdir;
+# gerçek sahada ölçülüp güncellenecek.
+#
+# Alanlar:
+#   x, y, yaw   : Nav2 hedefi (robotun base_link'i burada durur)
+#   qr          : bu noktadaki QR kodun metni (şartname: BASLA, ALIM1-3, KAPI1-2, BIRAK1-3)
+#   qr_konum    : QR'ın yerdeki yeri; yazılmazsa [x, y]
+#   bolge       : yanındaki istasyon türü (baslangic / alma / birakma)
+#   bolge_konum : istasyonun (palet yerinin) merkezi
+#
+# Not: Şartnameye göre yük hareket yönünün tersinde taşınır (çatal arkada). Mekanik tasarım
+# netleşince alma ve bırakma noktalarındaki yaw 180° dönebilir.
+
+duraklar:
+  START:
+    x: 1.9
+    y: 1.5
+    yaw: 1.5708
+    qr: BASLA
+    qr_konum: [1.9, 4.5]
+    bolge: baslangic
+    bolge_konum: [1.9, 1.5]
+
+  A1:
+    x: 1.9
+    y: 6.5
+    yaw: 1.5708
+    qr: ALIM1
+    bolge: alma
+    bolge_konum: [1.9, 8.6]
+
+  A2:
+    x: 3.7
+    y: 6.5
+    yaw: 1.5708
+    qr: ALIM2
+    bolge: alma
+    bolge_konum: [3.7, 8.6]
+
+  A3:
+    x: 5.5
+    y: 6.5
+    yaw: 1.5708
+    qr: ALIM3
+    bolge: alma
+    bolge_konum: [5.5, 8.6]
+
+  KAPI1:            # kapının alma tarafı; gidişte PLC izni burada beklenir
+    x: 6.6
+    y: 4.5
+    yaw: 0.0
+    qr: KAPI1
+
+  KAPI2:            # kapının bırakma tarafı; dönüşte PLC izni burada beklenir
+    x: 10.0
+    y: 4.5
+    yaw: 3.1416
+    qr: KAPI2
+
+  B1:
+    x: 11.5
+    y: 2.9
+    yaw: -1.5708
+    qr: BIRAK1
+    bolge: birakma
+    bolge_konum: [11.5, 0.9]
+
+  B2:
+    x: 14.9
+    y: 4.5
+    yaw: 0.0
+    qr: BIRAK2
+    bolge: birakma
+    bolge_konum: [16.9, 4.5]
+
+  B3:
+    x: 11.5
+    y: 6.5
+    yaw: 1.5708
+    qr: BIRAK3
+    bolge: birakma
+    bolge_konum: [11.5, 8.6]
