@@ -167,7 +167,7 @@
         </visual>
       </link>
     </model>
-    <model name="q1_BASLA">
+    <model name="qr_BASLA">
       <static>true</static>
       <pose>1.9 4.5 0.001 0 0 0</pose>
       <link name="link">
@@ -177,7 +177,17 @@
         </visual>
       </link>
     </model>
-    <model name="q2_ALIM1">
+    <model name="baslangic_START">
+      <static>true</static>
+      <pose>1.9 1.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.7 0.6 0.002</size></box></geometry>
+          <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="qr_ALIM1">
       <static>true</static>
       <pose>1.9 6.5 0.001 0 0 0</pose>
       <link name="link">
@@ -187,77 +197,7 @@
         </visual>
       </link>
     </model>
-    <model name="q3_ALIM2">
-      <static>true</static>
-      <pose>3.7 6.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q4_ALIM3">
-      <static>true</static>
-      <pose>5.5 6.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q5_KAPI1">
-      <static>true</static>
-      <pose>6.6 4.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q6_KAPI2">
-      <static>true</static>
-      <pose>10.0 4.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q7_BIRAK3">
-      <static>true</static>
-      <pose>11.5 6.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q8_BIRAK2">
-      <static>true</static>
-      <pose>14.9 4.5 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="q9_BIRAK1">
-      <static>true</static>
-      <pose>11.5 2.9 0.001 0 0 0</pose>
-      <link name="link">
-        <visual name="visual">
-          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
-          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-    <model name="alma1">
+    <model name="alma_A1">
       <static>true</static>
       <pose>1.9 8.6 0.001 0 0 0</pose>
       <link name="link">
@@ -267,7 +207,17 @@
         </visual>
       </link>
     </model>
-    <model name="alma2">
+    <model name="qr_ALIM2">
+      <static>true</static>
+      <pose>3.7 6.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="alma_A2">
       <static>true</static>
       <pose>3.7 8.6 0.001 0 0 0</pose>
       <link name="link">
@@ -277,7 +227,17 @@
         </visual>
       </link>
     </model>
-    <model name="alma3">
+    <model name="qr_ALIM3">
+      <static>true</static>
+      <pose>5.5 6.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="alma_A3">
       <static>true</static>
       <pose>5.5 8.6 0.001 0 0 0</pose>
       <link name="link">
@@ -287,27 +247,37 @@
         </visual>
       </link>
     </model>
-    <model name="birakma3">
+    <model name="qr_KAPI1">
       <static>true</static>
-      <pose>11.5 8.6 0.001 0 0 0</pose>
+      <pose>6.6 4.5 0.001 0 0 0</pose>
       <link name="link">
         <visual name="visual">
-          <geometry><box><size>0.7 0.6 0.002</size></box></geometry>
-          <material><ambient>0.7 0.1 0.1 1</ambient><diffuse>0.7 0.1 0.1 1</diffuse></material>
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
       </link>
     </model>
-    <model name="birakma2">
+    <model name="qr_KAPI2">
       <static>true</static>
-      <pose>16.9 4.5 0.001 0 0 0</pose>
+      <pose>10.0 4.5 0.001 0 0 0</pose>
       <link name="link">
         <visual name="visual">
-          <geometry><box><size>0.7 0.6 0.002</size></box></geometry>
-          <material><ambient>0.7 0.1 0.1 1</ambient><diffuse>0.7 0.1 0.1 1</diffuse></material>
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
       </link>
     </model>
-    <model name="birakma1">
+    <model name="qr_BIRAK1">
+      <static>true</static>
+      <pose>11.5 2.9 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="birakma_B1">
       <static>true</static>
       <pose>11.5 0.9 0.001 0 0 0</pose>
       <link name="link">
@@ -317,13 +287,43 @@
         </visual>
       </link>
     </model>
-    <model name="baslangic">
+    <model name="qr_BIRAK2">
       <static>true</static>
-      <pose>1.9 1.5 0.001 0 0 0</pose>
+      <pose>14.9 4.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="birakma_B2">
+      <static>true</static>
+      <pose>16.9 4.5 0.001 0 0 0</pose>
       <link name="link">
         <visual name="visual">
           <geometry><box><size>0.7 0.6 0.002</size></box></geometry>
-          <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material>
+          <material><ambient>0.7 0.1 0.1 1</ambient><diffuse>0.7 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="qr_BIRAK3">
+      <static>true</static>
+      <pose>11.5 6.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.25 0.25 0.002</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="birakma_B3">
+      <static>true</static>
+      <pose>11.5 8.6 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.7 0.6 0.002</size></box></geometry>
+          <material><ambient>0.7 0.1 0.1 1</ambient><diffuse>0.7 0.1 0.1 1</diffuse></material>
         </visual>
       </link>
     </model>
