@@ -1,22 +1,53 @@
+
 import heapq
+import math
+from duraklar import durak_yukle
 
 
-# Noktalar ve aralarındaki mesafeler
-# Bu değerler örnektir, gerçek yarışma ölçümleri değildir.
+duraklar = durak_yukle()
+
+
+def mesafe(a, b):
+    return math.hypot(
+        duraklar[a].x - duraklar[b].x,
+        duraklar[a].y - duraklar[b].y
+    )
+
+
 graph = {
-    "START": {"A1": 2, "N1": 5},
-    "A1": {"START": 2, "A2": 3, "N1": 2},
-    "A2": {"A1": 3, "N2": 4},
-    "N1": {"START": 5, "A1": 2, "N2": 2},
-    "N2": {"N1": 2, "A2": 4, "KAPI1": 3},
-    "KAPI1": {"N2": 3, "B1": 2},
-    "B1": {"KAPI1": 2}
+    "START": {},
+    "A1": {},
+    "A2": {},
+    "A3": {},
+    "KAPI1": {},
+    "KAPI2": {},
+    "B1": {},
+    "B2": {},
+    "B3": {}
 }
 
 
+def bagla(a, b):
+    uzaklik = mesafe(a, b)
+    graph[a][b] = uzaklik
+    graph[b][a] = uzaklik
+
+
+# Alma bölgesi
+for nokta in ["A1", "A2", "A3"]:
+    bagla("START", nokta)
+    bagla(nokta, "KAPI1")
+
+# Kontrollü kapı
+bagla("KAPI1", "KAPI2")
+
+# Bırakma bölgesi
+for nokta in ["B1", "B2", "B3"]:
+    bagla("KAPI2", nokta)
+
+
 def shortest_path(start, goal):
-    # Grafikte olmayan bir nokta istenirse (ör. henüz eklenmemiş A3, B2, B3)
-    # program çökmesin; "rota yok" dönsün.
+
     if start not in graph or goal not in graph:
         return None, []
 
@@ -38,14 +69,15 @@ def shortest_path(start, goal):
             if neighbor not in visited:
                 heapq.heappush(
                     queue,
-                    (distance + weight, neighbor, path + [neighbor])
+                    (distance + weight, neighbor,
+                     path + [neighbor])
                 )
 
     return None, []
 
 
 if __name__ == "__main__":
-    distance, path = shortest_path("A2", "B1")
+    distance, path = shortest_path("A2", "B3")
 
-    print("Rota:", " → ".join(path))
-    print("Toplam mesafe:", distance)
+    print("Rota:", " -> ".join(path))
+    print("Tahmini mesafe:", round(distance, 2))
