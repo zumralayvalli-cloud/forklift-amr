@@ -36,13 +36,9 @@ amcl:
     resample_interval: 1
     transform_tolerance: 1.0
     tf_broadcast: true
-    # Robot simülasyonda hep başlangıç alanında doğar (sim.launch.py ile aynı olmalı)
+    # Başlangıç konumu (initial_pose.x/y/yaw) nav.launch.py tarafından
+    # config/duraklar.yaml içindeki START durağından verilir.
     set_initial_pose: true
-    initial_pose:
-      x: 1.9
-      y: 1.5
-      z: 0.0
-      yaw: 1.5708
 
 bt_navigator:
   ros__parameters:

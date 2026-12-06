@@ -40,6 +40,10 @@ def generate_launch_description():
     ayarlar = os.path.join(paket, "config", "nav2.yaml")
     harita = LaunchConfiguration("harita")
 
+    import yaml
+    with open(os.path.join(paket, "config", "duraklar.yaml"), encoding="utf-8") as f:
+        baslangic = yaml.safe_load(f)["duraklar"]["START"]
+
     simulasyon = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(paket, "launch", "sim.launch.py"))
     )
@@ -49,6 +53,11 @@ def generate_launch_description():
         parametreler = [ayarlar, {"use_sim_time": True}]
         if ad == "map_server":
             parametreler.append({"yaml_filename": harita})
+        if ad == "amcl":
+            # Robot simülasyonda START durağında doğar (config/duraklar.yaml)
+            parametreler.append({"initial_pose.x": float(baslangic["x"]),
+                                 "initial_pose.y": float(baslangic["y"]),
+                                 "initial_pose.yaw": float(baslangic["yaw"])})
         dugumler.append(Node(
             package=paket_adi,
             executable=ad,

@@ -40,33 +40,31 @@ DUVARLAR = [
     (SOL_ODA_X, GECIT_ALT, SAG_ODA_X, GECIT_ALT), (SOL_ODA_X, GECIT_UST, SAG_ODA_X, GECIT_UST),
 ]
 
-# Yerdeki işaretler: ad -> (x, y, renk). Yalnızca görseldir, robot üzerinden geçer.
+# Yerdeki işaretler (yalnızca görsel, robot üzerinden geçer). Konumlar
+# config/duraklar.yaml dosyasından okunur; buraya elle koordinat yazmayın.
 QR_RENK = "1 1 1 1"
-ALMA_RENK = "0.1 0.6 0.1 1"
-BIRAKMA_RENK = "0.7 0.1 0.1 1"
-ISARETLER = {
-    # QR noktaları (beyaz kare)
-    "q1_BASLA": (1.9, ANA_HAT_Y, QR_RENK),
-    "q2_ALIM1": (1.9, 6.5, QR_RENK),
-    "q3_ALIM2": (3.7, 6.5, QR_RENK),
-    "q4_ALIM3": (5.5, 6.5, QR_RENK),
-    "q5_KAPI1": (6.6, ANA_HAT_Y, QR_RENK),
-    "q6_KAPI2": (10.0, ANA_HAT_Y, QR_RENK),
-    "q7_BIRAK3": (11.5, 6.5, QR_RENK),
-    "q8_BIRAK2": (14.9, ANA_HAT_Y, QR_RENK),
-    "q9_BIRAK1": (11.5, 2.9, QR_RENK),
-    # alma bölgeleri (yeşil)
-    "alma1": (1.9, 8.6, ALMA_RENK),
-    "alma2": (3.7, 8.6, ALMA_RENK),
-    "alma3": (5.5, 8.6, ALMA_RENK),
-    # bırakma bölgeleri (kırmızı)
-    "birakma3": (11.5, 8.6, BIRAKMA_RENK),
-    "birakma2": (16.9, ANA_HAT_Y, BIRAKMA_RENK),
-    "birakma1": (11.5, 0.9, BIRAKMA_RENK),
-    # başlangıç / bekleme alanı (mavi)
-    "baslangic": (1.9, 1.5, "0.1 0.3 0.8 1"),
+BOLGE_RENKLERI = {
+    "alma": "0.1 0.6 0.1 1",
+    "birakma": "0.7 0.1 0.1 1",
+    "baslangic": "0.1 0.3 0.8 1",
 }
-BASLANGIC = (1.9, 1.5)     # robotun doğduğu yer (launch dosyasıyla aynı olmalı)
+DURAK_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "duraklar.yaml")
+
+
+def isaretleri_oku(dosya=DURAK_DOSYASI):
+    """duraklar.yaml'dan QR kareleri ve istasyon bölgelerini çıkarır: ad -> (x, y, renk)."""
+    import yaml
+    with open(dosya, encoding="utf-8") as f:
+        duraklar = yaml.safe_load(f)["duraklar"]
+    isaretler = {}
+    for ad, d in duraklar.items():
+        if d.get("qr"):
+            qx, qy = d.get("qr_konum", [d["x"], d["y"]])
+            isaretler[f"qr_{d['qr']}"] = (qx, qy, QR_RENK)
+        if d.get("bolge"):
+            bx, by = d["bolge_konum"]
+            isaretler[f"{d['bolge']}_{ad}"] = (bx, by, BOLGE_RENKLERI[d["bolge"]])
+    return isaretler
 
 
 def duvar(i, x1, y1, x2, y2):
@@ -90,7 +88,7 @@ def duvar(i, x1, y1, x2, y2):
 
 
 def isaret(ad, x, y, renk):
-    boyut = "0.25 0.25 0.002" if ad.startswith("q") else "0.7 0.6 0.002"
+    boyut = "0.25 0.25 0.002" if ad.startswith("qr_") else "0.7 0.6 0.002"
     return f"""
     <model name="{ad}">
       <static>true</static>
@@ -106,7 +104,7 @@ def isaret(ad, x, y, renk):
 
 def dunya():
     govde = "".join(duvar(i, *d) for i, d in enumerate(DUVARLAR))
-    govde += "".join(isaret(ad, *deger) for ad, deger in ISARETLER.items())
+    govde += "".join(isaret(ad, *deger) for ad, deger in isaretleri_oku().items())
     return f"""<?xml version="1.0"?>
 <!-- Bu dosya scripts/saha_uret.py tarafından üretilir; elle düzenlemeyin. -->
 <sdf version="1.9">
