@@ -136,6 +136,29 @@ class GorevYoneticisi:
             return BEKLEME_QR
         return None
 
+    def hareket_hedefi(self):
+        if self.mod != "otomatik" or self.gorev is None:
+            return None
+
+        d, f = self.durum, self.faz
+
+        if d == Durum.YUKSUZ_HAREKET and f == "alma_noktasina_gidiyor":
+            return f"A{self.gorev['alim']}"
+
+        if d == Durum.YUKLU_HAREKET and f == "kapiya_gidiyor":
+            return "KAPI1"
+
+        if d == Durum.YUKLU_HAREKET and f == "birakma_noktasina_gidiyor":
+            return f"B{self.gorev['birakma']}"
+
+        if d == Durum.BASLANGICA_DONUS and f == "kapiya_gidiyor":
+            return "KAPI2"
+
+        if d == Durum.BASLANGICA_DONUS and f == "beklemeye_gidiyor":
+            return "START"
+
+        return None
+
     # ---------- dış olaylar ----------
     
     def gorev_al(self, alim, birakma):

@@ -4,6 +4,7 @@ import threading
 import time
 
 import paho.mqtt.client as mqtt
+from nav2_baglanti import Nav2Baglanti
 
 from arayuz import uygulama_olustur
 from gorev_yoneticisi import GorevYoneticisi
@@ -15,8 +16,10 @@ MQTT_PORT = 1883
 ARAYUZ_PORT = int(os.environ.get("ARAYUZ_PORT", "8080"))
 
 robot = GorevYoneticisi()
+nav2 = Nav2Baglanti()
 kilit = threading.Lock()
 
+son_hedef = None
 
 def baglandi(client, userdata, flags, reason_code, properties):
     print("Broker'a bağlandı:", reason_code)
@@ -67,9 +70,23 @@ son_zaman = time.time()
 try:
     while True:
         simdi = time.time()
+        
         with kilit:
             robot.adim(simdi - son_zaman)
             durum = robot.durum.name
+
+            hedef = robot.hareket_hedefi()
+
+            if hedef != son_hedef:
+
+                if nav2.aktif_hedef is not None:
+                    nav2.hedef_iptal()
+
+                if hedef is not None:
+                    nav2.hedef_gonder(hedef)
+
+                son_hedef = hedef
+
         son_zaman = simdi
 
         if durum != son_durum:
